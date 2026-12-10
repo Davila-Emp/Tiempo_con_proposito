@@ -1,91 +1,90 @@
 package co.edu.ue.entities;
 
-import java.io.Serializable;
 import jakarta.persistence.*;
 
-
-/**
- * The persistent class for the compromiso_programado database table.
- * 
- */
+// Entidad CompromisoProgramado: mapea la tabla compromiso_programado y sus relaciones
 @Entity
-@Table(name="compromiso_programado")
-@NamedQuery(name="CompromisoProgramado.findAll", query="SELECT c FROM CompromisoProgramado c")
-public class CompromisoProgramado implements Serializable {
-	private static final long serialVersionUID = 1L;
+@Table(name = "compromiso_programado")
+public class CompromisoProgramado {
 
-	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	@Column(name="id_compromiso_programado")
-	private int idCompromisoProgramado;
+    // Llave primaria autoincremental
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_compromiso_programado")
+    private Long idCompromisoProgramado;
 
-	@Column(name="hora_fin")
-	private String horaFin;
+    // Muchos compromisos programados pueden pertenecer a un compromiso fijo (FK id_compromiso)
+    @ManyToOne
+    @JoinColumn(name = "id_compromiso", nullable = false)
+    private CompromisoFijo compromiso;
 
-	@Column(name="hora_inicio")
-	private String horaInicio;
+    // Muchos compromisos programados pueden darse en un mismo dia (FK id_dia)
+    @ManyToOne
+    @JoinColumn(name = "id_dia", nullable = false)
+    private Dia dia;
 
-	private String observacion;
+    // Hora de inicio programada
+    @Column(name = "hora_inicio", nullable = false)
+    private String horaInicio;
 
-	//bi-directional many-to-one association to CompromisoFijo
-	@ManyToOne
-@JoinColumn(name="id_compromiso")
-	private CompromisoFijo compromisoFijo;
+    // Hora de fin programada
+    @Column(name = "hora_fin", nullable = false)
+    private String horaFin;
 
-	//bi-directional many-to-one association to Dia
-	@ManyToOne
-@JoinColumn(name="id_dia")
-	private Dia dia;
+    // Observacion adicional del compromiso
+    @Column(name = "observacion")
+    private String observacion;
 
-	public CompromisoProgramado() {
-	}
+    // Constructor vacio requerido por JPA
+    public CompromisoProgramado() {
+    }
 
-	public int getIdCompromisoProgramado() {
-		return this.idCompromisoProgramado;
-	}
+    // Getters y setters
+    public Long getIdCompromisoProgramado() {
+        return idCompromisoProgramado;
+    }
 
-	public void setIdCompromisoProgramado(int idCompromisoProgramado) {
-		this.idCompromisoProgramado = idCompromisoProgramado;
-	}
+    public void setIdCompromisoProgramado(Long idCompromisoProgramado) {
+        this.idCompromisoProgramado = idCompromisoProgramado;
+    }
 
-	public String getHoraFin() {
-		return this.horaFin;
-	}
+    public CompromisoFijo getCompromiso() {
+        return compromiso;
+    }
 
-	public void setHoraFin(String horaFin) {
-		this.horaFin = horaFin;
-	}
+    public void setCompromiso(CompromisoFijo compromiso) {
+        this.compromiso = compromiso;
+    }
 
-	public String getHoraInicio() {
-		return this.horaInicio;
-	}
+    public Dia getDia() {
+        return dia;
+    }
 
-	public void setHoraInicio(String horaInicio) {
-		this.horaInicio = horaInicio;
-	}
+    public void setDia(Dia dia) {
+        this.dia = dia;
+    }
 
-	public String getObservacion() {
-		return this.observacion;
-	}
+    public String getHoraInicio() {
+        return horaInicio;
+    }
 
-	public void setObservacion(String observacion) {
-		this.observacion = observacion;
-	}
+    public void setHoraInicio(String horaInicio) {
+        this.horaInicio = horaInicio;
+    }
 
-	public CompromisoFijo getCompromisoFijo() {
-		return this.compromisoFijo;
-	}
+    public String getHoraFin() {
+        return horaFin;
+    }
 
-	public void setCompromisoFijo(CompromisoFijo compromisoFijo) {
-		this.compromisoFijo = compromisoFijo;
-	}
+    public void setHoraFin(String horaFin) {
+        this.horaFin = horaFin;
+    }
 
-	public Dia getDia() {
-		return this.dia;
-	}
+    public String getObservacion() {
+        return observacion;
+    }
 
-	public void setDia(Dia dia) {
-		this.dia = dia;
-	}
-
+    public void setObservacion(String observacion) {
+        this.observacion = observacion;
+    }
 }

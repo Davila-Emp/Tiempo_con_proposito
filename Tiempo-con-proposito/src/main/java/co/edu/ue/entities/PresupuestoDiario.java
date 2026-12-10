@@ -1,101 +1,101 @@
 package co.edu.ue.entities;
 
-import java.io.Serializable;
 import jakarta.persistence.*;
 
-
-/**
- * The persistent class for the presupuesto_diario database table.
- * 
- */
+// Entidad PresupuestoDiario: mapea el presupuesto de minutos por dia
 @Entity
-@Table(name="presupuesto_diario")
-@NamedQuery(name="PresupuestoDiario.findAll", query="SELECT p FROM PresupuestoDiario p")
-public class PresupuestoDiario implements Serializable {
-	private static final long serialVersionUID = 1L;
+@Table(name = "presupuesto_diario")
+public class PresupuestoDiario {
 
-	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	@Column(name="id_presupuesto")
-	private int idPresupuesto;
+    // Llave primaria autoincremental
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_presupuesto")
+    private Long idPresupuesto;
 
-	@Column(name="fecha_actualizacion")
-	private String fechaActualizacion;
+    // Relacion uno a uno con Dia: cada dia tiene su propio presupuesto unico (FK, UK id_dia)
+    @OneToOne
+    @JoinColumn(name = "id_dia", nullable = false, unique = true)
+    private Dia dia;
 
-	@Column(name="minutos_comprometidos")
-	private int minutosComprometidos;
+    // Total de minutos del dia
+    @Column(name = "minutos_totales", nullable = false)
+    private Integer minutosTotales;
 
-	@Column(name="minutos_disponibles")
-	private int minutosDisponibles;
+    // Minutos dedicados al sueno
+    @Column(name = "minutos_sueno", nullable = false)
+    private Integer minutosSueno;
 
-	@Column(name="minutos_sueno")
-	private int minutosSueno;
+    // Minutos ya comprometidos
+    @Column(name = "minutos_comprometidos", nullable = false)
+    private Integer minutosComprometidos;
 
-	@Column(name="minutos_totales")
-	private int minutosTotales;
+    // Minutos disponibles que quedan en el dia
+    @Column(name = "minutos_disponibles", nullable = false)
+    private Integer minutosDisponibles;
 
-	//bi-directional many-to-one association to Dia
-	@ManyToOne
-@JoinColumn(name="id_dia")
-	private Dia dia;
+    // Fecha en que se actualizo el presupuesto diario
+    @Column(name = "fecha_actualizacion", nullable = false)
+    private String fechaActualizacion;
 
-	public PresupuestoDiario() {
-	}
+    // Constructor vacio requerido por JPA
+    public PresupuestoDiario() {
+    }
 
-	public int getIdPresupuesto() {
-		return this.idPresupuesto;
-	}
+    // Getters y setters
+    public Long getIdPresupuesto() {
+        return idPresupuesto;
+    }
 
-	public void setIdPresupuesto(int idPresupuesto) {
-		this.idPresupuesto = idPresupuesto;
-	}
+    public void setIdPresupuesto(Long idPresupuesto) {
+        this.idPresupuesto = idPresupuesto;
+    }
 
-	public String getFechaActualizacion() {
-		return this.fechaActualizacion;
-	}
+    public Dia getDia() {
+        return dia;
+    }
 
-	public void setFechaActualizacion(String fechaActualizacion) {
-		this.fechaActualizacion = fechaActualizacion;
-	}
+    public void setDia(Dia dia) {
+        this.dia = dia;
+    }
 
-	public int getMinutosComprometidos() {
-		return this.minutosComprometidos;
-	}
+    public Integer getMinutosTotales() {
+        return minutosTotales;
+    }
 
-	public void setMinutosComprometidos(int minutosComprometidos) {
-		this.minutosComprometidos = minutosComprometidos;
-	}
+    public void setMinutosTotales(Integer minutosTotales) {
+        this.minutosTotales = minutosTotales;
+    }
 
-	public int getMinutosDisponibles() {
-		return this.minutosDisponibles;
-	}
+    public Integer getMinutosSueno() {
+        return minutosSueno;
+    }
 
-	public void setMinutosDisponibles(int minutosDisponibles) {
-		this.minutosDisponibles = minutosDisponibles;
-	}
+    public void setMinutosSueno(Integer minutosSueno) {
+        this.minutosSueno = minutosSueno;
+    }
 
-	public int getMinutosSueno() {
-		return this.minutosSueno;
-	}
+    public Integer getMinutosComprometidos() {
+        return minutosComprometidos;
+    }
 
-	public void setMinutosSueno(int minutosSueno) {
-		this.minutosSueno = minutosSueno;
-	}
+    public void setMinutosComprometidos(Integer minutosComprometidos) {
+        this.minutosComprometidos = minutosComprometidos;
+    }
 
-	public int getMinutosTotales() {
-		return this.minutosTotales;
-	}
+    public Integer getMinutosDisponibles() {
+        return minutosDisponibles;
+    }
 
-	public void setMinutosTotales(int minutosTotales) {
-		this.minutosTotales = minutosTotales;
-	}
+    public void setMinutosDisponibles(Integer minutosDisponibles) {
+        this.minutosDisponibles = minutosDisponibles;
+    }
 
-	public Dia getDia() {
-		return this.dia;
-	}
+    public String getFechaActualizacion() {
+        return fechaActualizacion;
+    }
 
-	public void setDia(Dia dia) {
-		this.dia = dia;
-	}
-
+    public void setFechaActualizacion(String fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
+    }
 }

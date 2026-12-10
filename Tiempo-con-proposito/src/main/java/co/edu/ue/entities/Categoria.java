@@ -1,125 +1,76 @@
 package co.edu.ue.entities;
 
-import java.io.Serializable;
 import jakarta.persistence.*;
-import java.util.List;
 
-
-/**
- * The persistent class for the categoria database table.
- * 
- */
+// Aqui mapeamos la entidad Categoria con la tabla categoria en MySQL usando JPA
 @Entity
-@NamedQuery(name="Categoria.findAll", query="SELECT c FROM Categoria c")
-public class Categoria implements Serializable {
-	private static final long serialVersionUID = 1L;
+@Table(name = "categoria")
+public class Categoria {
 
-	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	@Column(name="id_categoria")
-	private int idCategoria;
+    // Llave primaria y autoincremental, tal como lo manejamos en las entidades
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_categoria")
+    private Long idCategoria;
 
-	private String color;
+    // Nombre unico de la categoria
+    @Column(name = "nombre", nullable = false, unique = true)
+    private String nombre;
 
-	private String descripcion;
+    // Descripcion de lo que representa la categoria
+    @Column(name = "descripcion")
+    private String descripcion;
 
-	private int estado;
+    // Color asignado a la categoria
+    @Column(name = "color")
+    private String color;
 
-	private String nombre;
+    // Estado para saber si esta activa o darla de baja
+    @Column(name = "estado", nullable = false)
+    private Boolean estado;
 
-	//bi-directional many-to-one association to Actividad
-	@OneToMany(mappedBy="categoria")
-	private List<Actividad> actividads;
+    // Constructor vacio que necesita JPA para instanciar la entidad
+    public Categoria() {
+    }
 
-	//bi-directional many-to-one association to PlanBloque
-	@OneToMany(mappedBy="categoria")
-	private List<PlanBloque> planBloques;
+    // Getters y setters para acceder y modificar los atributos
+    public Long getIdCategoria() {
+        return idCategoria;
+    }
 
-	public Categoria() {
-	}
+    public void setIdCategoria(Long idCategoria) {
+        this.idCategoria = idCategoria;
+    }
 
-	public int getIdCategoria() {
-		return this.idCategoria;
-	}
+    public String getNombre() {
+        return nombre;
+    }
 
-	public void setIdCategoria(int idCategoria) {
-		this.idCategoria = idCategoria;
-	}
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-	public String getColor() {
-		return this.color;
-	}
+    public String getDescripcion() {
+        return descripcion;
+    }
 
-	public void setColor(String color) {
-		this.color = color;
-	}
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
 
-	public String getDescripcion() {
-		return this.descripcion;
-	}
+    public String getColor() {
+        return color;
+    }
 
-	public void setDescripcion(String descripcion) {
-		this.descripcion = descripcion;
-	}
+    public void setColor(String color) {
+        this.color = color;
+    }
 
-	public int getEstado() {
-		return this.estado;
-	}
+    public Boolean getEstado() {
+        return estado;
+    }
 
-	public void setEstado(int estado) {
-		this.estado = estado;
-	}
-
-	public String getNombre() {
-		return this.nombre;
-	}
-
-	public void setNombre(String nombre) {
-		this.nombre = nombre;
-	}
-
-	public List<Actividad> getActividads() {
-		return this.actividads;
-	}
-
-	public void setActividads(List<Actividad> actividads) {
-		this.actividads = actividads;
-	}
-
-	public Actividad addActividad(Actividad actividad) {
-		getActividads().add(actividad);
-		actividad.setCategoria(this);
-
-		return actividad;
-	}
-
-	public Actividad removeActividad(Actividad actividad) {
-		getActividads().remove(actividad);
-		actividad.setCategoria(null);
-
-		return actividad;
-	}
-
-	public List<PlanBloque> getPlanBloques() {
-		return this.planBloques;
-	}
-
-	public void setPlanBloques(List<PlanBloque> planBloques) {
-		this.planBloques = planBloques;
-	}
-
-	public PlanBloque addPlanBloque(PlanBloque planBloque) {
-		getPlanBloques().add(planBloque);
-		planBloque.setCategoria(this);
-
-		return planBloque;
-	}
-
-	public PlanBloque removePlanBloque(PlanBloque planBloque) {
-		getPlanBloques().remove(planBloque);
-		planBloque.setCategoria(null);
-
-		return planBloque;
-	}
-
+    public void setEstado(Boolean estado) {
+        this.estado = estado;
+    }
 }
