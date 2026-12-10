@@ -1,6 +1,7 @@
 package co.edu.ue.entities;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -26,6 +27,7 @@ public class EstadoEvaluacion implements Serializable {
 
 	//bi-directional many-to-one association to EvaluacionActividad
 	@OneToMany(mappedBy="estadoEvaluacion")
+	@JsonIgnore
 	private List<EvaluacionActividad> evaluacionActividads;
 
 	public EstadoEvaluacion() {

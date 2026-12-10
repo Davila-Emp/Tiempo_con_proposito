@@ -1,6 +1,7 @@
 package co.edu.ue.entities;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -36,6 +37,7 @@ public class RevisionSemanal implements Serializable {
 
 	//bi-directional many-to-one association to DetalleRevisionPrioridad
 	@OneToMany(mappedBy="revisionSemanal")
+	@JsonIgnore
 	private List<DetalleRevisionPrioridad> detalleRevisionPrioridads;
 
 	//bi-directional many-to-one association to Semana

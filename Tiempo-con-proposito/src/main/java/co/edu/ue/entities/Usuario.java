@@ -1,6 +1,8 @@
 package co.edu.ue.entities;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -21,6 +23,7 @@ public class Usuario implements Serializable {
 
 	private String apellido;
 
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	private String contrasena;
 
 	private String correo;
@@ -34,18 +37,22 @@ public class Usuario implements Serializable {
 
 	//bi-directional many-to-one association to Actividad
 	@OneToMany(mappedBy="usuario")
+	@JsonIgnore
 	private List<Actividad> actividads;
 
 	//bi-directional many-to-one association to CompromisoFijo
 	@OneToMany(mappedBy="usuario")
+	@JsonIgnore
 	private List<CompromisoFijo> compromisoFijos;
 
 	//bi-directional many-to-one association to PerfilUsuario
 	@OneToMany(mappedBy="usuario")
+	@JsonIgnore
 	private List<PerfilUsuario> perfilUsuarios;
 
 	//bi-directional many-to-one association to Semana
 	@OneToMany(mappedBy="usuario")
+	@JsonIgnore
 	private List<Semana> semanas;
 
 	public Usuario() {
