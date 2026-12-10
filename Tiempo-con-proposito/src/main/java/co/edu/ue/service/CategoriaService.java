@@ -22,8 +22,12 @@ public class CategoriaService {
         return categoriaRepository.findAll();
     }
 
-    public Optional<Categoria> buscarPorId(Long id) {
+    public Optional<Categoria> buscarPorId(Integer id) {
         return categoriaRepository.findById(id);
+    }
+
+    public boolean existe(Integer id) {
+        return categoriaRepository.existsById(id);
     }
 
     // Guarda o actualiza una categoria segun el cuerpo recibido (POST y PUT)
@@ -32,7 +36,7 @@ public class CategoriaService {
     }
 
     // Da de baja / elimina una categoria por su id (DELETE)
-    public void darDeBajaCategoria(Long id) {
+    public void darDeBajaCategoria(Integer id) {
         categoriaRepository.deleteById(id);
     }
 }

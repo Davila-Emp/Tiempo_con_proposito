@@ -13,7 +13,7 @@ public interface CategoriaI {
 
     Categoria updateCategoria(Categoria categoria);
 
-    Optional<Categoria> getCategoriaById(Long id);
+    Optional<Categoria> getCategoriaById(Integer id);
 
-    List<Categoria> removeCategoria(Long id);
+    List<Categoria> removeCategoria(Integer id);
 }

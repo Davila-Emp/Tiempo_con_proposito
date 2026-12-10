@@ -22,8 +22,12 @@ public class PresupuestoDiarioService {
         return repository.findAll();
     }
 
-    public Optional<PresupuestoDiario> buscarPorId(Long id) {
+    public Optional<PresupuestoDiario> buscarPorId(Integer id) {
         return repository.findById(id);
+    }
+
+    public boolean existe(Integer id) {
+        return repository.existsById(id);
     }
 
     // Guarda o actualiza un presupuesto diario
@@ -32,7 +36,7 @@ public class PresupuestoDiarioService {
     }
 
     // Elimina un presupuesto diario por id
-    public void eliminarPresupuestoDiario(Long id) {
+    public void eliminarPresupuestoDiario(Integer id) {
         repository.deleteById(id);
     }
 }
