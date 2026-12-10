@@ -24,6 +24,12 @@ public class CategoriaController {
         return ResponseEntity.ok(categoriaService.listarCategorias());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Categoria> buscarPorId(@PathVariable Long id) {
+        return categoriaService.buscarPorId(id).map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     // Peticion POST: recibe el RequestBody en JSON y crea la categoria
     @PostMapping
     public ResponseEntity<Categoria> guardar(@RequestBody Categoria categoria) {

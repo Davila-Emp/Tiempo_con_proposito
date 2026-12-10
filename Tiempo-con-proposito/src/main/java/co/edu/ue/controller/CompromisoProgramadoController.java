@@ -24,6 +24,12 @@ public class CompromisoProgramadoController {
         return ResponseEntity.ok(service.listarCompromisosProgramados());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<CompromisoProgramado> buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id).map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     // Peticion POST: recibe el RequestBody en JSON y crea el compromiso programado
     @PostMapping
     public ResponseEntity<CompromisoProgramado> guardar(@RequestBody CompromisoProgramado compromiso) {

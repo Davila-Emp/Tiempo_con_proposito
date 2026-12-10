@@ -1,6 +1,7 @@
 package co.edu.ue.service;
 
 import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 import co.edu.ue.entities.PresupuestoDiario;
 import co.edu.ue.repository.PresupuestoDiarioRepository;
@@ -19,6 +20,10 @@ public class PresupuestoDiarioService {
     // Consulta todos los presupuestos diarios
     public List<PresupuestoDiario> listarPresupuestosDiarios() {
         return repository.findAll();
+    }
+
+    public Optional<PresupuestoDiario> buscarPorId(Long id) {
+        return repository.findById(id);
     }
 
     // Guarda o actualiza un presupuesto diario

@@ -1,6 +1,7 @@
 package co.edu.ue.service;
 
 import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 import co.edu.ue.entities.CompromisoProgramado;
 import co.edu.ue.repository.CompromisoProgramadoRepository;
@@ -19,6 +20,10 @@ public class CompromisoProgramadoService {
     // Consulta todos los compromisos programados (para GET)
     public List<CompromisoProgramado> listarCompromisosProgramados() {
         return repository.findAll();
+    }
+
+    public Optional<CompromisoProgramado> buscarPorId(Long id) {
+        return repository.findById(id);
     }
 
     // Guarda o actualiza un compromiso programado (para POST y PUT)

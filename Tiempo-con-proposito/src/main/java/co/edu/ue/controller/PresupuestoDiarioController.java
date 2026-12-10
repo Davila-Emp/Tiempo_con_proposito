@@ -24,6 +24,12 @@ public class PresupuestoDiarioController {
         return ResponseEntity.ok(service.listarPresupuestosDiarios());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<PresupuestoDiario> buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id).map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
     // Peticion POST: recibe el RequestBody en JSON y crea el presupuesto diario
     @PostMapping
     public ResponseEntity<PresupuestoDiario> guardar(@RequestBody PresupuestoDiario presupuesto) {

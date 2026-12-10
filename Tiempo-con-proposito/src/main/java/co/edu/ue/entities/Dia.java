@@ -1,6 +1,7 @@
 package co.edu.ue.entities;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -26,10 +27,12 @@ public class Dia implements Serializable {
 
 	//bi-directional many-to-one association to Actividad
 	@OneToMany(mappedBy="dia")
+	@JsonIgnore
 	private List<Actividad> actividads;
 
 	//bi-directional many-to-one association to CompromisoProgramado
 	@OneToMany(mappedBy="dia")
+	@JsonIgnore
 	private List<CompromisoProgramado> compromisoProgramados;
 
 	//bi-directional many-to-one association to Semana
@@ -39,10 +42,12 @@ public class Dia implements Serializable {
 
 	//bi-directional many-to-one association to PlanBloque
 	@OneToMany(mappedBy="dia")
+	@JsonIgnore
 	private List<PlanBloque> planBloques;
 
 	//bi-directional many-to-one association to PresupuestoDiario
 	@OneToMany(mappedBy="dia")
+	@JsonIgnore
 	private List<PresupuestoDiario> presupuestoDiarios;
 
 	public Dia() {

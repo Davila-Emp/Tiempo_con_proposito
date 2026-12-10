@@ -1,6 +1,7 @@
 package co.edu.ue.entities;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -26,6 +27,7 @@ public class TipoCompromiso implements Serializable {
 
 	//bi-directional many-to-one association to CompromisoFijo
 	@OneToMany(mappedBy="tipoCompromiso")
+	@JsonIgnore
 	private List<CompromisoFijo> compromisoFijos;
 
 	public TipoCompromiso() {

@@ -1,6 +1,7 @@
 package co.edu.ue.entities;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -33,14 +34,17 @@ public class Prioridad implements Serializable {
 
 	//bi-directional many-to-one association to Actividad
 	@OneToMany(mappedBy="prioridad")
+	@JsonIgnore
 	private List<Actividad> actividads;
 
 	//bi-directional many-to-one association to DetalleRevisionPrioridad
 	@OneToMany(mappedBy="prioridad")
+	@JsonIgnore
 	private List<DetalleRevisionPrioridad> detalleRevisionPrioridads;
 
 	//bi-directional many-to-one association to PlanBloque
 	@OneToMany(mappedBy="prioridad")
+	@JsonIgnore
 	private List<PlanBloque> planBloques;
 
 	//bi-directional many-to-one association to Semana
