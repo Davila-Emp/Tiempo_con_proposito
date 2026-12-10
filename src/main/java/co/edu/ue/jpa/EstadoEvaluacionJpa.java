@@ -1,0 +1,9 @@
+package co.edu.ue.jpa;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import co.edu.ue.entities.EstadoEvaluacion;
+
+public interface EstadoEvaluacionJpa extends JpaRepository<EstadoEvaluacion, Integer> {
+
+}
