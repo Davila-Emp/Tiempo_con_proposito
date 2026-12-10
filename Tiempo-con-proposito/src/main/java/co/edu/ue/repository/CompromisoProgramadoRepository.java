@@ -6,5 +6,5 @@ import co.edu.ue.entities.CompromisoProgramado;
 
 // Repositorio para gestionar CompromisoProgramado en MySQL mediante JPA
 @Repository
-public interface CompromisoProgramadoRepository extends JpaRepository<CompromisoProgramado, Long> {
+public interface CompromisoProgramadoRepository extends JpaRepository<CompromisoProgramado, Integer> {
 }

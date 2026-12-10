@@ -25,7 +25,7 @@ public class CategoriaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Categoria> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Categoria> buscarPorId(@PathVariable Integer id) {
         return categoriaService.buscarPorId(id).map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -42,9 +42,21 @@ public class CategoriaController {
         return ResponseEntity.ok(categoriaService.guardarCategoria(categoria));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Categoria> actualizarPorId(@PathVariable Integer id, @RequestBody Categoria categoria) {
+        if (!categoriaService.existe(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        categoria.setIdCategoria(id);
+        return ResponseEntity.ok(categoriaService.guardarCategoria(categoria));
+    }
+
  // Peticion DELETE: dar de baja / eliminar por id y devolver el estatus de respuesta
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+        if (!categoriaService.existe(id)) {
+            return ResponseEntity.notFound().build();
+        }
         categoriaService.darDeBajaCategoria(id);
         return ResponseEntity.ok().build();
     }

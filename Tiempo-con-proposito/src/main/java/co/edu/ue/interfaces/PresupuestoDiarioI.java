@@ -13,7 +13,7 @@ public interface PresupuestoDiarioI {
 
     PresupuestoDiario updatePresupuestoDiario(PresupuestoDiario presupuesto);
 
-    Optional<PresupuestoDiario> getPresupuestoDiarioById(Long id);
+    Optional<PresupuestoDiario> getPresupuestoDiarioById(Integer id);
 
-    List<PresupuestoDiario> removePresupuestoDiario(Long id);
+    List<PresupuestoDiario> removePresupuestoDiario(Integer id);
 }

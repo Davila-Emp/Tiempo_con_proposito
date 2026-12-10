@@ -45,7 +45,7 @@ public class CompromisoFijo implements Serializable {
 	private Usuario usuario;
 
 	//bi-directional many-to-one association to CompromisoProgramado
-	@OneToMany(mappedBy="compromisoFijo")
+	@OneToMany(mappedBy="compromiso")
 	@JsonIgnore
 	private List<CompromisoProgramado> compromisoProgramados;
 
@@ -126,14 +126,14 @@ public class CompromisoFijo implements Serializable {
 
 	public CompromisoProgramado addCompromisoProgramado(CompromisoProgramado compromisoProgramado) {
 		getCompromisoProgramados().add(compromisoProgramado);
-		compromisoProgramado.setCompromisoFijo(this);
+		compromisoProgramado.setCompromiso(this);
 
 		return compromisoProgramado;
 	}
 
 	public CompromisoProgramado removeCompromisoProgramado(CompromisoProgramado compromisoProgramado) {
 		getCompromisoProgramados().remove(compromisoProgramado);
-		compromisoProgramado.setCompromisoFijo(null);
+		compromisoProgramado.setCompromiso(null);
 
 		return compromisoProgramado;
 	}

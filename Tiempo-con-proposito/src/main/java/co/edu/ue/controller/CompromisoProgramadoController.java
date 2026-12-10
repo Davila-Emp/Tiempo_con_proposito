@@ -8,7 +8,7 @@ import co.edu.ue.service.CompromisoProgramadoService;
 
 // Controlador REST para CompromisoProgramado: aqui manejamos GET, POST, PUT y DELETE
 @RestController
-@RequestMapping("compromisos_programados")
+@RequestMapping({"/compromisos-programados", "/compromisos_programados"})
 public class CompromisoProgramadoController {
 
     // Inyectamos el servicio por constructor
@@ -25,7 +25,7 @@ public class CompromisoProgramadoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CompromisoProgramado> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<CompromisoProgramado> buscarPorId(@PathVariable Integer id) {
         return service.buscarPorId(id).map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -42,9 +42,22 @@ public class CompromisoProgramadoController {
         return ResponseEntity.ok(service.guardarCompromisoProgramado(compromiso));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<CompromisoProgramado> actualizarPorId(@PathVariable Integer id,
+            @RequestBody CompromisoProgramado compromiso) {
+        if (!service.existe(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        compromiso.setIdCompromisoProgramado(id);
+        return ResponseEntity.ok(service.guardarCompromisoProgramado(compromiso));
+    }
+
     // Peticion DELETE: dar de baja / eliminar por id y retorna el estatus de respuesta
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+        if (!service.existe(id)) {
+            return ResponseEntity.notFound().build();
+        }
         service.eliminarCompromisoProgramado(id);
         return ResponseEntity.ok().build();
     }

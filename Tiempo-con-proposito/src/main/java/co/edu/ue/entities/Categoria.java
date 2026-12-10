@@ -11,7 +11,7 @@ public class Categoria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_categoria")
-    private Long idCategoria;
+    private Integer idCategoria;
 
     // Nombre unico de la categoria
     @Column(name = "nombre", nullable = false, unique = true)
@@ -26,19 +26,19 @@ public class Categoria {
     private String color;
 
     // Estado para saber si esta activa o darla de baja
-    @Column(name = "estado", nullable = false)
-    private Boolean estado;
+    @Column(name = "estado")
+    private Integer estado;
 
     // Constructor vacio que necesita JPA para instanciar la entidad
     public Categoria() {
     }
 
     // Getters y setters para acceder y modificar los atributos
-    public Long getIdCategoria() {
+    public Integer getIdCategoria() {
         return idCategoria;
     }
 
-    public void setIdCategoria(Long idCategoria) {
+    public void setIdCategoria(Integer idCategoria) {
         this.idCategoria = idCategoria;
     }
 
@@ -66,11 +66,11 @@ public class Categoria {
         this.color = color;
     }
 
-    public Boolean getEstado() {
+    public Integer getEstado() {
         return estado;
     }
 
-    public void setEstado(Boolean estado) {
+    public void setEstado(Integer estado) {
         this.estado = estado;
     }
 }

@@ -14,7 +14,7 @@ public class EvaluacionActividadRepository implements EvaluacionActividadI {
 
     private final EvaluacionActividadJpa evaluacionActividadJpa;
 
-    EvaluacionActividadRepository(EvaluacionActividadJpa evaluacionActividadJpa) {
+    public EvaluacionActividadRepository(EvaluacionActividadJpa evaluacionActividadJpa) {
         this.evaluacionActividadJpa = evaluacionActividadJpa;
     }
 

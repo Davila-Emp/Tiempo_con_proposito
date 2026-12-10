@@ -22,8 +22,12 @@ public class CompromisoProgramadoService {
         return repository.findAll();
     }
 
-    public Optional<CompromisoProgramado> buscarPorId(Long id) {
+    public Optional<CompromisoProgramado> buscarPorId(Integer id) {
         return repository.findById(id);
+    }
+
+    public boolean existe(Integer id) {
+        return repository.existsById(id);
     }
 
     // Guarda o actualiza un compromiso programado (para POST y PUT)
@@ -32,7 +36,7 @@ public class CompromisoProgramadoService {
     }
 
     // Elimina / da de baja un compromiso programado por id (para DELETE)
-    public void eliminarCompromisoProgramado(Long id) {
+    public void eliminarCompromisoProgramado(Integer id) {
         repository.deleteById(id);
     }
 }

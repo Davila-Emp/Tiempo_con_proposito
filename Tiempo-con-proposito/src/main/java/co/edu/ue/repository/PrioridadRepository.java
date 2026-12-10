@@ -4,7 +4,6 @@ package co.edu.ue.repository;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import co.edu.ue.entities.Prioridad;
@@ -16,10 +15,11 @@ public class PrioridadRepository implements PrioridadI {
 
     private final PrioridadJpa prioridadJpa;
 
-    PrioridadRepository(PrioridadJpa prioridadJpa) {
+    public PrioridadRepository(PrioridadJpa prioridadJpa) {
         this.prioridadJpa = prioridadJpa;
     }
 
+    @Override
     public List<Prioridad> getListPrioridades() {
         return prioridadJpa.findAll();
     }

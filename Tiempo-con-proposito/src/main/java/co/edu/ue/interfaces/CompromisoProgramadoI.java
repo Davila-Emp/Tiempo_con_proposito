@@ -13,7 +13,7 @@ public interface CompromisoProgramadoI {
 
     CompromisoProgramado updateCompromisoProgramado(CompromisoProgramado compromiso);
 
-    Optional<CompromisoProgramado> getCompromisoProgramadoById(Long id);
+    Optional<CompromisoProgramado> getCompromisoProgramadoById(Integer id);
 
-    List<CompromisoProgramado> removeCompromisoProgramado(Long id);
+    List<CompromisoProgramado> removeCompromisoProgramado(Integer id);
 }

@@ -11,7 +11,7 @@ public class CompromisoProgramado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_compromiso_programado")
-    private Long idCompromisoProgramado;
+    private Integer idCompromisoProgramado;
 
     // Muchos compromisos programados pueden pertenecer a un compromiso fijo (FK id_compromiso)
     @ManyToOne
@@ -40,11 +40,11 @@ public class CompromisoProgramado {
     }
 
     // Getters y setters
-    public Long getIdCompromisoProgramado() {
+    public Integer getIdCompromisoProgramado() {
         return idCompromisoProgramado;
     }
 
-    public void setIdCompromisoProgramado(Long idCompromisoProgramado) {
+    public void setIdCompromisoProgramado(Integer idCompromisoProgramado) {
         this.idCompromisoProgramado = idCompromisoProgramado;
     }
 
