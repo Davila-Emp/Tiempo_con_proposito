@@ -11,10 +11,10 @@ public class PresupuestoDiario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_presupuesto")
-    private Long idPresupuesto;
+    private Integer idPresupuesto;
 
     // Relacion uno a uno con Dia: cada dia tiene su propio presupuesto unico (FK, UK id_dia)
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "id_dia", nullable = false, unique = true)
     private Dia dia;
 
@@ -43,11 +43,11 @@ public class PresupuestoDiario {
     }
 
     // Getters y setters
-    public Long getIdPresupuesto() {
+    public Integer getIdPresupuesto() {
         return idPresupuesto;
     }
 
-    public void setIdPresupuesto(Long idPresupuesto) {
+    public void setIdPresupuesto(Integer idPresupuesto) {
         this.idPresupuesto = idPresupuesto;
     }
 

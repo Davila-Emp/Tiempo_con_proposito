@@ -4,5 +4,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import co.edu.ue.entities.PresupuestoDiario;
 
-public interface PresupuestoDiariojpa extends JpaRepository<PresupuestoDiario, Long> {
+public interface PresupuestoDiariojpa extends JpaRepository<PresupuestoDiario, Integer> {
 }

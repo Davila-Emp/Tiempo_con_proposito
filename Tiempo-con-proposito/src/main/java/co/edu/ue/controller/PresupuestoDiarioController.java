@@ -25,7 +25,7 @@ public class PresupuestoDiarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PresupuestoDiario> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<PresupuestoDiario> buscarPorId(@PathVariable Integer id) {
         return service.buscarPorId(id).map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
@@ -42,9 +42,22 @@ public class PresupuestoDiarioController {
         return ResponseEntity.ok(service.guardarPresupuestoDiario(presupuesto));
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<PresupuestoDiario> actualizarPorId(@PathVariable Integer id,
+            @RequestBody PresupuestoDiario presupuesto) {
+        if (!service.existe(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        presupuesto.setIdPresupuesto(id);
+        return ResponseEntity.ok(service.guardarPresupuestoDiario(presupuesto));
+    }
+
     // Peticion DELETE: dar de baja o eliminar por id y retorna el estatus de respuesta
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+        if (!service.existe(id)) {
+            return ResponseEntity.notFound().build();
+        }
         service.eliminarPresupuestoDiario(id);
         return ResponseEntity.ok().build();
     }

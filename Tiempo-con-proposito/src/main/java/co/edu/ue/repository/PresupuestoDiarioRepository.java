@@ -6,5 +6,5 @@ import co.edu.ue.entities.PresupuestoDiario;
 
 // Repositorio para gestionar PresupuestoDiario en MySQL mediante JPA
 @Repository
-public interface PresupuestoDiarioRepository extends JpaRepository<PresupuestoDiario, Long> {
+public interface PresupuestoDiarioRepository extends JpaRepository<PresupuestoDiario, Integer> {
 }
