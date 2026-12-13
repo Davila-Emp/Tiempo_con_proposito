@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tiempo con Propósito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="trabajo.css?v=10" />
+</head>
+<body class="login-visible">
+  <!-- LOGIN INTEGRADO: pantalla de inicio de sesión dentro de trabajo.html -->
+  <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-brand-icon" aria-hidden="true">⌛</div>
+        <div>
+          <h1 id="login-title">Tiempo con Propósito</h1>
+          <p>Tu semana, con intención</p>
+        </div>
+      </div>
+
+      <!-- CAMBIAR AQUÍ: campos y texto del formulario de acceso -->
+      <form id="login-form" class="login-form" action="trabajo.html#dashboard" method="get">
+        <h2>Bienvenida</h2>
+        <p class="login-subtitle">Inicia sesión para organizar tu tiempo</p>
+
+        <label for="login-usuario">Usuario</label>
+        <input id="login-usuario" name="usuario" type="text" placeholder="Nombre de usuario" autocomplete="username" required>
+
+        <label for="login-contrasena">Contraseña</label>
+        <input id="login-contrasena" name="contrasena" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+
+        <button type="submit">Iniciar sesión</button>
+      </form>
+
+      <p class="login-note">Prototipo académico sin autenticación real.</p>
+    </div>
+  </section>
+
+  <!-- =============================
+
+  Cambia aquí textos visibles, nombre, menú y datos mostrados en la pantalla.
+  -->
+  <aside class="sidebar">
+    <!-- CAMBIAR: nombre del proyecto, icono y descripción corta -->
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">⌛</div>
+      <div><strong>Tiempo con<br>Propósito</strong><span>Tu semana, con intención</span></div>
+    </div>
+
+    <!-- CAMBIAR: nombres de las opciones del menú lateral -->
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-modulo="mod-inicio"><span class="nav-icon">⌂</span>Inicio</button>
+      <button type="button" class="nav-item" data-modulo="mod-presupuesto"><span class="nav-icon">◷</span>Presupuesto diario</button>
+      <button type="button" class="nav-item" data-modulo="mod-prioridades"><span class="nav-icon">◎</span>Prioridades</button>
+      <button type="button" class="nav-item" data-modulo="mod-actividades"><span class="nav-icon">＋</span>Registro &amp; agenda</button>
+      <button type="button" class="nav-item" data-modulo="mod-auditoria"><span class="nav-icon">◉</span>Auditoría</button>
+      <button type="button" class="nav-item" data-modulo="mod-revision"><span class="nav-icon">▤</span>Revisión semanal</button>
+    </nav>
+
+    <!-- CAMBIAR: mensaje y etiqueta inferior de la barra lateral -->
+    <div class="sidebar-footer">
+      <p>“No se trata de hacer más, sino de dedicar tiempo a lo que importa.”</p>
+      <span>Prototipo de Fase 1</span>
+    </div>
+  </aside>
+
+  <!-- MENÚ ORIGINAL A LA IZQUIERDA. -->
+
+  <!-- DASHBOARD: aparece después de enviar el formulario de login. -->
+  <main id="dashboard" class="content">
+    <section id="mod-inicio" class="modulo active">
+      <header class="dashboard-header">
+        <div>
+          <!-- CAMBIAR: título principal y saludo del usuario -->
+          <p class="eyebrow">TU ESPACIO DE ENFOQUE</p>
+          <h1>Hola, NN <span aria-hidden="true">👋</span></h1>
+          <p>Un vistazo a tu tiempo y tus objetivos esta semana.</p>
+        </div>
+        <!-- CAMBIAR: iniciales del usuario -->
+        <button class="profile-badge" type="button" aria-label="Perfil de usuario">VR</button>
+      </header>
+
+      <!-- CAMBIAR: tarjetas superiores y sus unidades (min/h) -->
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p>Tiempo disponible hoy</p>
+          <strong><span id="saldo-disponible">1440</span> <small>min</small></strong>
+          <span class="stat-note warm">Despues de compromisos</span>
+        </article>
+        <article class="stat-card">
+          <p>Prioridades activas</p>
+          <strong id="prioridades-activas">3 <small>/ 4</small></strong>
+          <span class="stat-note warm">Enfoca tu semana</span>
+        </article>
+        <article class="stat-card">
+          <p>Actividades registradas</p>
+          <strong id="actividades-registradas">3 <small>esta semana</small></strong>
+          <span class="stat-note green">Registro actualizado</span>
+        </article>
+        <article class="stat-card">
+          <p>Tiempo planeado</p>
+          <strong>21.5 <small>h</small></strong>
+          <span class="stat-note green">Plan semanal</span>
+        </article>
+      </div>
+
+      <!-- CAMBIAR: distribución ilustrativa de la semana. Actualiza --size y el porcentaje. -->
+      <div class="dashboard-grid">
+        <article class="panel distribution-panel">
+          <h2>Distribución de tu semana</h2>
+          <div class="distribution-list">
+            <div class="distribution-row"><span>Estudio</span><div class="bar-track"><div class="bar" style="--size:35%; --color:#38afad"></div></div><strong>35%</strong></div>
+            <div class="distribution-row"><span>Trabajo</span><div class="bar-track"><div class="bar" style="--size:25%; --color:#efaa50"></div></div><strong>25%</strong></div>
+            <div class="distribution-row"><span>Descanso</span><div class="bar-track"><div class="bar" style="--size:20%; --color:#67a1df"></div></div><strong>20%</strong></div>
+            <div class="distribution-row"><span>Personal</span><div class="bar-track"><div class="bar" style="--size:12%; --color:#a790e7"></div></div><strong>12%</strong></div>
+            <div class="distribution-row"><span>Otros</span><div class="bar-track"><div class="bar" style="--size:8%; --color:#c3cee1"></div></div><strong>8%</strong></div>
+          </div>
+          <p class="panel-footnote">Datos ilustrativos del prototipo; se conectarán a los registros reales.</p>
+        </article>
+
+        <!-- CAMBIAR: prioridades visibles en el dashboard -->
+        <article class="panel priorities-panel">
+          <div class="panel-heading"><h2>Prioridades de la semana</h2><button type="button" class="text-button" data-go="mod-prioridades">Ver todas</button></div>
+          <div id="dashboard-prioridades" class="priority-list">
+            <div class="priority-item"><div><strong>Entregar proyecto de UX</strong><span>Objetivo: 6 horas</span></div><em class="level high">Alta</em></div>
+            <div class="priority-item"><div><strong>Preparar parcial de cálculo</strong><span>Objetivo: 5 horas</span></div><em class="level high">Alta</em></div>
+            <div class="priority-item"><div><strong>Retomar actividad física</strong><span>Objetivo: 3 sesiones</span></div><em class="level medium">Media</em></div>
+          </div>
+        </article>
+
+        <!-- CAMBIAR: actividades y horarios de ejemplo de la agenda diaria -->
+        <article class="panel agenda-panel">
+          <h2>Agenda de hoy</h2>
+          <div id="dashboard-agenda" class="agenda-list">
+            <div class="agenda-item"><div><strong>08:00 — Clase de cálculo</strong><span>Académico · 2 h</span></div><em>Planeado</em></div>
+            <div class="agenda-item"><div><strong>13:00 — Turno laboral</strong><span>Trabajo · 4 h</span></div><em>Planeado</em></div>
+            <div class="agenda-item"><div><strong>18:30 — Repaso del parcial</strong><span>Estudio · 1 h</span></div><em class="priority-tag">Prioridad</em></div>
+          </div>
+        </article>
+
+        <article class="panel record-panel">
+          <h2>Recordatorio</h2>
+          <p>Reserva tiempo para descansar. Tu agenda debe ser realista y sostenible.</p>
+          <button type="button" class="primary-button" data-go="mod-actividades">＋ Registrar actividad</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="mod-presupuesto" class="modulo module-page">
+      <header class="page-header"><p class="eyebrow">MÓDULO 1</p><h1>Presupuesto diario</h1></header>
+      <div class="module-card">
+        <h2>Presupuesto Diario (1.440 min)</h2>
+        <div class="budget-form">
+          <label>Minutos de sueño<input type="number" id="min-sueno" min="0" max="1440" value="0" /></label>
+          <label>Compromisos fijos (min)<input type="number" id="min-fijos" min="0" max="1440" value="0" /></label>
+        </div>
+        <p class="budget-result">Minutos disponibles hoy: <strong id="saldo-disponible-module">600</strong> min</p>
+      </div>
+    </section>
+
+    <section id="mod-prioridades" class="modulo module-page">
+      <header class="page-header"><p class="eyebrow">MÓDULO 2</p><h1>Prioridades semanales</h1></header>
+      <div class="module-card">
+        <form id="form-prioridad" class="inline-form">
+          <input type="text" id="nombre-prioridad" placeholder="Nueva prioridad" required />
+          <input type="number" id="meta-prioridad" placeholder="Minutos planeados" min="1" required />
+          <button type="submit">Agregar prioridad</button>
+        </form>
+        <p id="mensaje-prioridad" role="alert"></p>
+        <ul id="lista-prioridades" class="data-list"></ul>
+      </div>
+    </section>
+
+    <section id="mod-actividades" class="modulo module-page">
+      <header class="page-header"><p class="eyebrow">MÓDULO 3</p><h1>Registro y agenda</h1></header>
+      <div class="module-card">
+        <form id="form-actividad" class="activity-form">
+          <input type="text" id="act-nombre" placeholder="Nombre de la actividad" required />
+          <input type="date" id="act-fecha" required />
+          <input type="time" id="act-inicio" required />
+          <input type="time" id="act-fin" required />
+          <select id="act-categoria" required><option value="">Categoría...</option><option value="Estudio">Estudio</option><option value="Trabajo">Trabajo</option><option value="Descanso">Descanso</option><option value="Personal">Personal</option></select>
+          <select id="act-prioridad"><option value="">Sin prioridad asociada</option></select>
+          <button type="submit">Guardar actividad</button>
+        </form>
+        <p id="alerta-actividad" role="alert"></p>
+        <ul id="lista-actividades" class="data-list"></ul>
+      </div>
+    </section>
+
+    <section id="mod-auditoria" class="modulo module-page">
+      <header class="page-header"><p class="eyebrow">MÓDULO 4</p><h1>Auditoría semanal</h1></header>
+      <div class="module-card"><div id="resumen-categorias"></div><ul id="lista-auditoria" class="data-list"></ul></div>
+    </section>
+
+    <section id="mod-revision" class="modulo module-page">
+      <header class="page-header"><p class="eyebrow">MÓDULO 5</p><h1>Revisión semanal</h1></header>
+      <div class="module-card"><ul id="lista-revision" class="data-list"></ul></div>
+    </section>
+  </main>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
